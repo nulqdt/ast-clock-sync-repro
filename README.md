@@ -2,6 +2,11 @@
 
 This repository provides the simulation source code, frozen experimental protocols, deterministic seed schedules, summary datasets, data-integrity manifests, and figure-generation scripts accompanying the article *"When Protection Impedes Correction: Recovery–Precision Tradeoffs in Distributed Inter-Satellite Clock Synchronization"*.
 
+## Repository and DOI
+
+- Repository: https://github.com/nulqdt/ast-clock-sync-repro
+- DOI: https://doi.org/10.5281/zenodo.24902926
+
 ## Software Requirements
 
 - **Python**: CPython 3.11+ (validated under CPython 3.13.9) with `numpy`, `scipy`, and `pandas` (`requirements.txt`).
