@@ -1,0 +1,52 @@
+{
+  "scope": "Fresh-process single-thread scientific implementation timing on one fixed GPS development date.",
+  "scenario_order": [
+    "normal",
+    "clock_jump",
+    "storm_100"
+  ],
+  "network": "T0_geometry",
+  "methods": [
+    "consensus",
+    "fixed",
+    "robust",
+    "ea_adts",
+    "recovery_huber",
+    "quality_huber",
+    "no_history",
+    "chr",
+    "chr_one_round",
+    "kalman_q0.001_a0.5",
+    "student_t_q0.001_a0.5"
+  ],
+  "timing_trials": 3,
+  "runs": 99,
+  "input_repetition": 0,
+  "input_sha256": {
+    "results/final_development_check/20250710_gps_normal_0000.npz": "08630961b1ee1c72f2c9c3ee0ee371caed76091528f537e20d1767426568f66a",
+    "results/final_development_check/20250710_gps_clock_jump_0000.npz": "a335adc53445d06e275f0f020f8f962feb2000a658e27fdbe89198b6cc9772a7",
+    "results/final_development_check/20250710_gps_storm_100_0000.npz": "ee5b9d622538f1b722d9c46e767ad6ef7158ba9fd611ea698b8cd7727faab39a"
+  },
+  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "source_sha256": "c3c53ca822eb321270dc1d880f7296b54e28d7839bcd6c733a273fb1296f1c21",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD Ryzen 7 H 260 w/ Radeon 780M Graphics",
+    "logical_cpus": 16,
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "order": "Scenario blocks; cyclically rotate method order by 3*scenario_index+timing_trial to limit fixed order effects.",
+  "timing": "Observer call only, including its internal diagnostic arrays and spectral calculations. Imports, data I/O, normalization, parameter setup, correctness comparison and output writing excluded. No warm-up observer run discarded.",
+  "normalization": "Centralized batch time divided by node count times sample count; not latency of a parallel onboard implementation.",
+  "memory": "Working set includes interpreter, loaded input, expected reference trajectory, scientific libraries and observer allocations. Pre/post lifetime peaks and their increase are reported; these are not a resettable observer-only peak. Array payload excludes allocator/object overhead and is not online-state memory.",
+  "communication": "Modeled fresh-edge phase/drift exchange component; selected filters add the declared two-scalar return, CHR adds two one-byte flags. Unimplemented supervisor/normalization exchanges and observation/transport/packet overhead are unquantified. Full protocol traffic is left blank.",
+  "load": "Run after other experiments stop. Remaining OS scheduling, thermal and background-load effects are reflected in three repeated times; no flight-processor inference.",
+  "repetition": "The same saved observation input is reused in all three timing trials. Parameter settings are fixed; timing repetitions are not additional scientific test realizations."
+}

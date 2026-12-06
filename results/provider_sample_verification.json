@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "retrieved_utc": "2026-11-10T09:41:38.959927+00:00",
+  "url": "https://isdc-data.gfz.de/gnss/products/final/w2347/GFZ0OPSFIN_20250010000_01D_15M_ORB.SP3.gz",
+  "local_file": "baseline/实验/data/downloads/GFZ0OPSFIN_20250010000_01D_15M_ORB.SP3.gz",
+  "provider_sha256": "01bb3de943f75827d1c2d95e0ff25a5065dbe5ca6975ab42bf873cf1ed05c493",
+  "local_sha256": "01bb3de943f75827d1c2d95e0ff25a5065dbe5ca6975ab42bf873cf1ed05c493",
+  "provider_sp3_second_header": "## 2347 259200.00000000   300.00000000 60676 0.0000000000000                    ",
+  "actual_interval_seconds": 300.0,
+  "scope": "One provider orbit file; remote equality is not established for other files."
+}

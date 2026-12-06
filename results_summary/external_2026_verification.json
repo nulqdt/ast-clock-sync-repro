@@ -1,0 +1,14 @@
+{
+  "executed_utc": "2026-12-03T17:48:07.414109+00:00",
+  "elapsed_s": 2170.845649242401,
+  "total_trajectories": 78660,
+  "counts_by_suite": {
+    "core_4h": 49500,
+    "rand_4h": 23760,
+    "matched_gfz": 3168,
+    "oosm_4h": 1440,
+    "long_24h": 792
+  },
+  "all_finite": true,
+  "freeze_sha256": "0e402b8bf1a285f116714c76f482992c127b5a3479fa0d762ed9cef5e0c05d1f"
+}

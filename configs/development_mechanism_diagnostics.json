@@ -1,0 +1,26 @@
+{
+  "status": "POST_HOC_DEVELOPMENT_DIAGNOSTIC_RULES_FIXED_BEFORE_BATCH_EXTRACTION",
+  "scope": "All 36 existing development inputs and five networks; unchanged full OMCO; no new random samples",
+  "input_manifest": "results/dynamic_development/records.csv",
+  "history_intervention_manifest": "results/coherence_history_development/records.csv",
+  "tail_steps": 100,
+  "phase_threshold": "base normalized threshold times reference_ns; same physical threshold as saved outputs",
+  "persistent_node": "absolute centered phase error exceeds physical threshold in at least half the tail epochs",
+  "persistent_record": "tail mean network RMSE exceeds the physical threshold",
+  "high_weight_degree": 0.1,
+  "persistent_fraction": 0.5,
+  "intervention_ratio": 0.5,
+  "flags": {
+    "F1_history_sensitive": "persistent record and unconditional history removal reduces tail mean by at least 50 percent; paired configuration intervention, not proof of one local feedback path",
+    "F2_weighted_persistence": "a persistent node has incoming weight sum at least 0.1 in at least half its high-error tail epochs",
+    "F3_support_shortage": "a persistent node has fewer than three temporally valid neighbors in at least half the tail epochs",
+    "F4_drift_discrepancy": "a persistent node has absolute prior drift error times the 15-step assessment horizon above the phase threshold in at least half the tail epochs; diagnostic indicator, not a proof of model mismatch",
+    "F5_bias_exposure": "persistent record and nonzero declared systematic measurement component on at least one admitted tail edge; exposure, not causal attribution",
+    "F6_harmful_normal_reset": "normal scenario with a release whose immediate network squared phase error exceeds the frozen ordinary-update counterfactual; not an in-orbit false-alarm classification",
+    "F7_unresolved_history_attribution": "persistent record without the prespecified 50 percent history-removal improvement; other pathways may coexist"
+  },
+  "interpretation": "Flags overlap and have different evidence strengths. Counts are descriptive over four product dates, three constellations and one disturbance realization. They are not exclusive causes or independent failure-probability estimates.",
+  "exact_budget": "centered posterior error equals centered frozen prediction error plus graph feedback plus measurement forcing plus replacement-reset increment",
+  "validation_dates_used": false,
+  "reserved_test_execution_allowed": false
+}

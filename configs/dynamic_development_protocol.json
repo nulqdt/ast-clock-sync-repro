@@ -1,0 +1,759 @@
+{
+  "status": "DEVELOPMENT_DIAGNOSTIC_PREDECLARED",
+  "purpose": "Causal delivery and unchanged recovery support under contact restrictions",
+  "partition": "development only: four dates, GPS/Galileo/BDS-3, one paired realization each",
+  "time_step_s": 30.0,
+  "repetitions": [
+    0
+  ],
+  "methods": [
+    "ea_adts",
+    "robust",
+    "recovery_huber"
+  ],
+  "scenarios": [
+    {
+      "heterogeneous": false,
+      "bias_scale": 0.0,
+      "failure_rate": 0.0,
+      "jump": false,
+      "noise_model": "gaussian",
+      "outlier_probability": 0.0,
+      "outlier_sd_multiplier": 1.0,
+      "quality_ratio": 1.0,
+      "deletion_mode": "iid",
+      "gradient": false,
+      "runs": 30,
+      "name": "normal",
+      "family": "reference"
+    },
+    {
+      "heterogeneous": false,
+      "bias_scale": 0.0,
+      "failure_rate": 0.0,
+      "jump": true,
+      "noise_model": "gaussian",
+      "outlier_probability": 0.0,
+      "outlier_sd_multiplier": 1.0,
+      "quality_ratio": 1.0,
+      "deletion_mode": "iid",
+      "gradient": false,
+      "runs": 30,
+      "name": "clock_jump",
+      "family": "jump"
+    },
+    {
+      "heterogeneous": true,
+      "bias_scale": 1.0,
+      "failure_rate": 0.3,
+      "jump": true,
+      "noise_model": "node_burst",
+      "outlier_probability": 0.1,
+      "outlier_sd_multiplier": 100.0,
+      "quality_ratio": 5.0,
+      "deletion_mode": "iid",
+      "gradient": false,
+      "runs": 300,
+      "name": "storm_100",
+      "family": "space_weather_inspired",
+      "phase_event": true,
+      "noise_event_start_s": 7200.0,
+      "noise_event_end_s": 10800.0,
+      "bad_node_probability": 0.1,
+      "bad_duration_samples": 10,
+      "conditional_blackout_probability": 0.15
+    }
+  ],
+  "modes": {
+    "T0_geometry": {
+      "capacity": null,
+      "hold_epochs": 1,
+      "acquisition_epochs": 0,
+      "delay_epochs": [
+        0
+      ],
+      "delay_probabilities": [
+        1.0
+      ],
+      "max_age_epochs": 1
+    },
+    "T1_cap4": {
+      "capacity": 4,
+      "hold_epochs": 1,
+      "acquisition_epochs": 0,
+      "delay_epochs": [
+        0
+      ],
+      "delay_probabilities": [
+        1.0
+      ],
+      "max_age_epochs": 1
+    },
+    "T1_cap1": {
+      "capacity": 1,
+      "hold_epochs": 1,
+      "acquisition_epochs": 0,
+      "delay_epochs": [
+        0
+      ],
+      "delay_probabilities": [
+        1.0
+      ],
+      "max_age_epochs": 1
+    },
+    "T2_cap4": {
+      "capacity": 4,
+      "hold_epochs": 3,
+      "acquisition_epochs": 1,
+      "delay_epochs": [
+        0,
+        1,
+        2
+      ],
+      "delay_probabilities": [
+        0.8,
+        0.15,
+        0.05
+      ],
+      "max_age_epochs": 1
+    },
+    "T2_cap1": {
+      "capacity": 1,
+      "hold_epochs": 3,
+      "acquisition_epochs": 1,
+      "delay_epochs": [
+        0,
+        1,
+        2
+      ],
+      "delay_probabilities": [
+        0.8,
+        0.15,
+        0.05
+      ],
+      "max_age_epochs": 1
+    }
+  },
+  "base_configuration": {
+    "study": "recovery_precision_tradeoffs_in_distributed_clock_synchronization",
+    "dt_s": 30.0,
+    "steps": 480,
+    "fault": {
+      "epoch_s": 7200.0,
+      "duration_s": 1800.0
+    },
+    "algorithm": {
+      "alpha": 0.8,
+      "huber_kappa": 2.5,
+      "history_rate": 0.05,
+      "history_floor": 0.15,
+      "scale_floor_ns": 2.0,
+      "acquisition_steps": 60,
+      "jump_threshold_ns": 6.0,
+      "min_vote_neighbors": 3,
+      "quarantine_steps": 3,
+      "probation_steps": 10,
+      "history_max_gap_steps": 20,
+      "recovery_noise_sigma": 6.0,
+      "recovery_vote_fraction": 0.6,
+      "quality_floor": 0.1,
+      "coupling_normalization": "symmetric endpoint local mean of quality times history before Huber and probation",
+      "spatial_confirmation": {
+        "enabled": true,
+        "dispersion_sigma": 3,
+        "minimum_absolute_offset": "max(original jump threshold, 3 median nominal sigma)",
+        "compatible_fraction": 0.6,
+        "minimum_neighbors": 3,
+        "same_sign_as_temporal_vote": true
+      }
+    },
+    "metrics": {
+      "threshold_ns": 2.0,
+      "hold_steps": 15,
+      "tail_steps": 100,
+      "spectrum_every_steps": 10,
+      "union_window_steps": 30
+    },
+    "scenarios": [
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "normal",
+        "family": "reference"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "heterogeneous",
+        "family": "quality"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 5.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "heterogeneous_5",
+        "family": "quality"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 20.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "heterogeneous_20",
+        "family": "quality"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 1,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "bias_1sigma",
+        "family": "systematic"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 3,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "bias_3sigma",
+        "family": "systematic"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 5,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "bias_5sigma",
+        "family": "systematic"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": true,
+        "runs": 30,
+        "name": "gradient_bias",
+        "family": "systematic"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": true,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "clock_jump",
+        "family": "jump"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.1,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "delete_10",
+        "family": "deletion"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.2,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "delete_20",
+        "family": "deletion"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.3,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "delete_30",
+        "family": "deletion"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.5,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "delete_50",
+        "family": "deletion"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.7,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "delete_70",
+        "family": "deletion"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.9,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "delete_90",
+        "family": "deletion"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.5,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "block",
+        "gradient": false,
+        "runs": 30,
+        "name": "block_50",
+        "family": "block_deletion"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.7,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "block",
+        "gradient": false,
+        "runs": 30,
+        "name": "block_70",
+        "family": "block_deletion"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "mixture",
+        "outlier_probability": 0.02,
+        "outlier_sd_multiplier": 10.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "mixture_02x10",
+        "family": "contamination"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "mixture",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 10.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "mixture_10x10",
+        "family": "contamination"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "mixture",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 30.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "mixture_10x30",
+        "family": "contamination"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "mixture",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 100.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "mixture_10x100",
+        "family": "contamination"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "student_t3",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "student_t3",
+        "family": "heavy_tail"
+      },
+      {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "markov",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 100.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "burst_10x100",
+        "family": "burst"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 1.0,
+        "failure_rate": 0.2,
+        "jump": true,
+        "noise_model": "additive_impulse",
+        "outlier_probability": 0.02,
+        "outlier_sd_multiplier": 60.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 300,
+        "name": "combined",
+        "family": "combined"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 1.0,
+        "failure_rate": 0.5,
+        "jump": true,
+        "noise_model": "mixture",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 30.0,
+        "quality_ratio": 20.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 300,
+        "name": "combined_extreme",
+        "family": "combined"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 1.0,
+        "failure_rate": 0.7,
+        "jump": true,
+        "noise_model": "markov",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 100.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "block",
+        "gradient": false,
+        "runs": 300,
+        "name": "combined_burst",
+        "family": "combined"
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 1.0,
+        "failure_rate": 0.3,
+        "jump": true,
+        "noise_model": "node_burst",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 10.0,
+        "quality_ratio": 5.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 300,
+        "name": "storm_10",
+        "family": "space_weather_inspired",
+        "phase_event": true,
+        "noise_event_start_s": 7200.0,
+        "noise_event_end_s": 10800.0,
+        "bad_node_probability": 0.1,
+        "bad_duration_samples": 10,
+        "conditional_blackout_probability": 0.15
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 1.0,
+        "failure_rate": 0.3,
+        "jump": true,
+        "noise_model": "node_burst",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 30.0,
+        "quality_ratio": 5.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 300,
+        "name": "storm_30",
+        "family": "space_weather_inspired",
+        "phase_event": true,
+        "noise_event_start_s": 7200.0,
+        "noise_event_end_s": 10800.0,
+        "bad_node_probability": 0.1,
+        "bad_duration_samples": 10,
+        "conditional_blackout_probability": 0.15
+      },
+      {
+        "heterogeneous": true,
+        "bias_scale": 1.0,
+        "failure_rate": 0.3,
+        "jump": true,
+        "noise_model": "node_burst",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 100.0,
+        "quality_ratio": 5.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 300,
+        "name": "storm_100",
+        "family": "space_weather_inspired",
+        "phase_event": true,
+        "noise_event_start_s": 7200.0,
+        "noise_event_end_s": 10800.0,
+        "bad_node_probability": 0.1,
+        "bad_duration_samples": 10,
+        "conditional_blackout_probability": 0.15
+      }
+    ],
+    "public_protocol": {
+      "reference_ns": 0.08339102379953801,
+      "sigma_classes_ns": [
+        0.048366793803732044,
+        0.08339102379953801,
+        0.11141040779618279
+      ],
+      "jump_threshold_ns": 0.5003461427972281,
+      "neighbors": 5,
+      "calibration_day": "20250101",
+      "evaluation_days": [
+        "20250102",
+        "20250103",
+        "20250104"
+      ],
+      "normalization": "clock and observation units divided by reference_ns; outputs converted back to ns",
+      "phase_initialization": "one epoch initial product phase alignment; no future detrend",
+      "clock_interpolation": false,
+      "orbit_interpolation": "cubic spline",
+      "all_remaining_design_levels": "dimensionless controlled stress tests, not measured hardware specifications"
+    },
+    "methods": [
+      "consensus",
+      "fixed",
+      "robust",
+      "ea_adts",
+      "no_error",
+      "no_robust",
+      "no_recovery",
+      "no_history",
+      "no_quality_floor",
+      "no_admission",
+      "no_probation",
+      "no_coupling",
+      "no_spatial_confirmation"
+    ],
+    "design": {
+      "ordinary_repetitions_per_day": 30,
+      "combined_repetitions_per_day": 300,
+      "days": [
+        "20250102",
+        "20250103",
+        "20250104"
+      ],
+      "calibration_day": "20250101",
+      "confidence_intervals": "conditional Monte Carlo; equal weighting of three fixed days",
+      "recovery_horizon_s": 6750.0,
+      "no_result_dependent_stopping": true,
+      "noise_levels_are_controlled_stress_not_hardware_specs": true,
+      "quality_floor_rationale": "Prespecified maximum tenfold quality attenuation, with no_quality_floor ablation; not an optimized or measured hardware parameter.",
+      "trajectory_status": "Three fixed GPS product days; uncertainty is conditional on these trajectories. They are not an unseen-trajectory validation set.",
+      "development_day": "20250101",
+      "candidate_choice": "Exploratory mechanism selection on the calibration day. Evaluation trajectories were not blinded; generalization requires independent product dates.",
+      "primary_comparisons": [
+        "fault_rmse_ns",
+        "tail_rmse_ns",
+        "post_event_rmse_ns"
+      ],
+      "storm_metric_window_s": [
+        7200,
+        10800
+      ],
+      "space_weather_scope": "Qualitative spacecraft anomaly motivation only; no validated flux-to-error mapping, geomagnetic-index model, measured EMI amplitude or actual storm event.",
+      "bootstrap_seed": 2026102201,
+      "bootstrap_stream": "SHA256 of scenario, metric, comparator and day; independent of method enumeration order"
+    },
+    "ablation_definitions": {
+      "no_admission": "Disable quarantine exclusion only; availability, temporal validity and release-round exclusion remain mandatory.",
+      "no_probation": "Probation multiplier fixed at one; detection/recovery retained.",
+      "no_history": "History multiplier fixed at one.",
+      "no_robust": "Only the current Huber influence factor is set to one. Huber score for history and robust recovery center remain, so this is a factor ablation.",
+      "no_error": "Quality factor fixed at one; history retained.",
+      "no_coupling": "Remove local quality-history normalization; other final mechanisms retained.",
+      "no_spatial_confirmation": "Use temporal voting without the added pre-quarantine spatial confirmation.",
+      "no_quality_floor": "Remove only lower bound on instantaneous quality."
+    },
+    "experiment_seed": 20261025
+  },
+  "fresh_observation_policy": "The unchanged observer accepts only source_epoch == current_epoch. Delayed/expired/in-transit packets remain in the packet record and never enter its ordinary updates or recovery votes.",
+  "reservation_information": "Current geometry, distance and past reservations only. Current erasure, measurement noise, true clock error and future geometry are unavailable to the scheduler.",
+  "timing_interpretation": "Delivery lag is residual data age on the 30 s product/observer grid. It is not electromagnetic propagation time or a BDS-3 TDMA slot. No sub-30 s clock behavior is inferred.",
+  "mode_interpretation": "T1/T2 cap1 is a restrictive one-contact-per-observer-epoch stress, not the number of distinct BDS-3 neighbors reached in 30 s.",
+  "engineered_assumptions": [
+    {
+      "parameter": "product sampling",
+      "value": "30 s",
+      "basis": "data header and observed sampling"
+    },
+    {
+      "parameter": "TDMA / one counterpart per ranging instant",
+      "value": "qualitative scheduling motivation",
+      "basis": "literature: Guo et al., Measurement 2024, doi:10.1016/j.measurement.2023.113855, Section 2; does not specify this study grid"
+    },
+    {
+      "parameter": "contacts per 30 s epoch",
+      "value": "1 or 4",
+      "basis": "prescribed mechanism stress, not measured terminal specification"
+    },
+    {
+      "parameter": "reservation/acquisition",
+      "value": "3 / 1 epochs",
+      "basis": "prescribed service interruption stress, not measured beam acquisition latency"
+    },
+    {
+      "parameter": "delivery lags",
+      "value": "0/30/60 s, probability 0.80/0.15/0.05",
+      "basis": "prescribed residual processing/buffering-age stress"
+    },
+    {
+      "parameter": "packet maximum age",
+      "value": "30 s",
+      "basis": "prescribed transport lifetime; original observer still accepts only age zero"
+    },
+    {
+      "parameter": "phase step and correlated errors",
+      "value": "unchanged original clock_jump and storm_100 models",
+      "basis": "prescribed stress; no causal solar-event interpretation"
+    },
+    {
+      "parameter": "recovery support",
+      "value": "3 neighbors, 60 percent agreement, 3 consecutive support epochs",
+      "basis": "unchanged original method"
+    }
+  ],
+  "seed_rule": "original seed; day integer = YYYYMMDD*10 + constellation code (GPS=1, Galileo=2, BDS3=3); repetition=0. Delay stream SeedSequence([experiment_seed,day_integer,rep,260]). Shared inputs across methods and network modes.",
+  "metrics_scope": "Descriptive paired development diagnostics; no confidence intervals or population failure rates from one realization per date/system.",
+  "reserved_test_execution_allowed": false
+}

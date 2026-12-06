@@ -1,0 +1,59 @@
+{
+  "status": "DEVELOPMENT_BUDGET_REGISTERED_BEFORE_COMPUTATION",
+  "purpose": "Independent two-state Gaussian and heavy-tailed filtering adapters under the same causal observation interface",
+  "input_manifest": "results/dynamic_development/records.csv",
+  "input_records": 36,
+  "networks": ["T0_geometry", "T1_cap4", "T1_cap1", "T2_cap4", "T2_cap1"],
+  "families": ["kalman", "student_t"],
+  "process_sd_ns_per_step": [0.001, 0.01, 0.1],
+  "consensus_gain": [0.2, 0.5, 0.8],
+  "initial_phase_sd_ns": 10.0,
+  "initial_drift_sd_ns_per_step": 10.0,
+  "student_t_dof": 3.0,
+  "new_configurations": 18,
+  "new_filter_outputs": 3240,
+  "additional_original_controls": ["consensus", "fixed", "quality_huber"],
+  "additional_control_outputs": 540,
+  "existing_reference_methods": ["ea_adts", "robust", "recovery_huber"],
+  "existing_reference_outputs": 540,
+  "validation_dates_used": false,
+  "reserved_test_execution_allowed": false,
+  "selection": "Development reports every grid arm. No best-per-scenario substitution. Formal parameter selection must use a separately registered common validation criterion before reserved testing.",
+  "uncertainty": "Input sigma, geom and hw are nominal observation standard deviations in ns. R is their squared sum. Actual contamination amplitude and true state are unavailable to the estimator.",
+  "model": {
+    "state": "Edge phase difference (ns) and relative phase increment per 30-s epoch (ns/step)",
+    "F": [[1, 1], [0, 1]],
+    "H": [1, 0],
+    "Q": "q^2 * [[1/3,1/2],[1/2,1]], where q is the registered process_sd_ns_per_step",
+    "initial": "All edge and node means zero; edge covariance diag(10^2,10^2). No transition precedes epoch zero.",
+    "kalman": "Scalar phase measurement; Joseph covariance update; no fault detector or rejection.",
+    "student_t": "Roth et al. Eqs. (9),(12) and Sec.3.2, common dof nu=3 with moment-matched covariance between updates. t scale=(nu-2)/nu times covariance; posterior dof nu+1. Posterior covariance equals Joseph covariance times (nu-2+NIS)/(nu-1). This changes subsequent gains rather than clipping the current innovation.",
+    "student_t_approximation": "Moment matching is an option in the paper. Its Section4 example instead matches 80-percent probability regions. This adapter declares the different approximation and clock/network model.",
+    "fusion": "Predict each node with F. For each fresh undirected edge use filtered relative state minus frozen predicted endpoint difference. Apply equal/opposite alpha/(1+max(degree_i,degree_j)) corrections to both states. One round per epoch, current graph only.",
+    "unavailable": "Predict retained edge states and covariance, perform no unavailable measurement update, and transmit/fuse no unavailable edge.",
+    "independence": "Each edge filter maintains a marginal covariance; correlations among edges sharing a node are not tracked. No network covariance or calibrated network confidence claim is inferred from these marginals.",
+    "communication": "One designated endpoint maintains each edge filter. Per fresh edge, exchange two predicted-state scalars in each direction and send two filtered-relative-state scalars back: six binary64 scalars (48 bytes) excluding shared measurement/timestamp/ID/packet overhead. No multi-round consensus or future observations.",
+    "sampling": "The same 30-s corrected-observation interface is used by all methods. Late packets excluded by the original synchronous interface are also excluded here."
+  },
+  "sources": [
+    {
+      "authors": "Michael Roth; Emre Ozkan; Fredrik Gustafsson",
+      "title": "A student's t filter for heavy tailed process and measurement noise",
+      "venue": "ICASSP 2013, pp.5770-5774",
+      "local_pdf": "data/references/Roth_2013_Students_t_filter.pdf",
+      "url": "https://www.diva-portal.org/smash/get/diva2:626636/FULLTEXT01.pdf",
+      "support": "Filter recursion Eqs.9,12; heavy-tail approximation Sec.3.2; covariance versus scale distinction Sec.2",
+      "implementation_scope": "Published filtering kernel adapted to relative clock states and an explicitly specified distributed fusion layer; not a reproduction of the paper's target-tracking experiment."
+    },
+    {
+      "doi": "10.1088/1361-6501/adf1bd",
+      "support": "Motivation and comparison of relative-observation Kalman-consensus architectures",
+      "implementation_scope": "Not implemented as Qu IKC. The paper uses local neighbor phase states and virtual-time adjustment, rather than this edge phase-drift state. Eq.22 and the algorithm box also present different first-row diagonal signs; no undocumented choice is used as a claimed reproduction."
+    },
+    {
+      "doi": "10.1016/j.ast.2026.112872",
+      "support": "Distributed heavy-tail estimation and smoothing context",
+      "implementation_scope": "Not an implementation of MTG, HCMCI, event triggering or fixed-lag smoothing; those features are not claimed for this Student-t adapter."
+    }
+  ]
+}

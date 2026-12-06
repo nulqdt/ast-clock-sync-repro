@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "ALL_REGISTERED_OUTPUTS_RECOMPUTED",
+  "outputs": 1680,
+  "paired_records": 120,
+  "protocol_sha256": "c66e53be0aac7bfedae0aa307b261f64484f67a82eea2ff256483461b1076e0c",
+  "metrics_sha256": "4c8aac73493a9287282b7fe54afc44f86485b1d02290eb97dca96b662f009510",
+  "records_sha256": "eb70239001163c631f12e06d9e1d562a60cc394e0c224265551096d6a615a80a",
+  "completed_utc": "2026-11-18T05:28:55.313534+00:00",
+  "rtol": 1e-10,
+  "atol": 1e-11
+}

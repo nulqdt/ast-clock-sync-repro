@@ -1,0 +1,70 @@
+status: REGISTERED_STUDIES_VERIFIED_AUTHOR_METADATA_PENDING
+protocol_note: Final study frozen after validation selection and full development
+  numerical replay.
+experiments:
+  E1_cross_constellation: 'COMPLETE: separate GPS/Galileo/BDS-3 reserved tests'
+  E2_dynamic_network: 'COMPLETE: five fixed capacity/acquisition/delivery interfaces'
+  E3_external_baselines: 'COMPLETE: globally selected Gaussian and Student-t relative-state
+    comparators'
+  E4_failure_mechanisms: 'COMPLETE: development interventions and exact phase budgets;
+    reserved outcomes reported separately'
+  E5_candidate_improvement: 'COMPLETE: fixed CHR and CHR1; partial improvement and
+    remaining failures retained'
+reserved_test_execution_allowed: true
+development_evidence:
+  causal_transport_protocol: configs/dynamic_development_protocol.json
+  component_attribution_protocol: configs/development_attribution_protocol.json
+  transport_inputs: 36
+  transport_outputs: 540
+  additional_attribution_outputs: 28
+  full_numeric_replay: PASS
+  validation_dates_used: false
+  reserved_dates_used: false
+  external_protocol: configs/external_baseline_development.json
+  external_filter_outputs: 3240
+  additional_original_control_outputs: 540
+  external_full_numeric_replay: PASS
+  candidate_protocol: configs/coherence_history_development.json
+  candidate_outputs: 540
+  candidate_full_numeric_replay: PASS
+  candidate_selected: false
+  mechanism_protocol: configs/development_mechanism_diagnostics.json
+  mechanism_records: 180
+  mechanism_events: 470
+  mechanism_full_numeric_replay: PASS
+  mechanism_report: reports/Failure_Mechanism_Report.docx
+validation_evidence:
+  protocol: configs/validation_selection_protocol.json
+  input_records: 36
+  outputs: 4860
+  full_numeric_replay: PASS
+  external_selection: results/validation_selection/selection.json
+  selected_parameters:
+  - family: kalman
+    q: 0.001
+    alpha: 0.5
+  - family: student_t
+    q: 0.001
+    alpha: 0.5
+  reserved_dates_used: false
+  candidate_selected: false
+final_study:
+  design: configs/final_study_design.json
+  freeze: configs/final_study_freeze.json
+  input_records: 1200
+  outputs: 66000
+  status: PASS
+  saved_input_records: 1200
+  full_numeric_replay: PASS
+  verification: results/final_study/verification.json
+matched_centers:
+  status: PASS
+  paired_inputs: 120
+  outputs: 1680
+  role: previously_used_dates_sensitivity
+  verification: results/matched_centers/verification.json
+computational_cost:
+  status: COMPLETE
+  runs: 99
+  saved_trajectories_matched: true
+  evidence: results/computational_cost/benchmark_identity.json

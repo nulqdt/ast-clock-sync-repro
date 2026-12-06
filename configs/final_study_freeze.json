@@ -1,0 +1,29 @@
+{
+  "status": "FROZEN_BEFORE_RESERVED_OUTCOMES",
+  "frozen_utc": "2026-11-17T20:53:41.405294+00:00",
+  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "development_check_verified": true,
+  "validation_selection_verified": true,
+  "development_verification_sha256": "c5644bc8243037c9ceae67f5275fe78a3ff82a52b08264a8617142f2b02c9db7",
+  "reserved_dates": [
+    "2025-11-10",
+    "2025-11-24",
+    "2025-12-10",
+    "2025-12-24"
+  ],
+  "selected_external": [
+    {
+      "method": "kalman_q0.001_a0.5",
+      "family": "kalman",
+      "q": 0.001,
+      "alpha": 0.5
+    },
+    {
+      "method": "student_t_q0.001_a0.5",
+      "family": "student_t",
+      "q": 0.001,
+      "alpha": 0.5
+    }
+  ],
+  "policy": "No outcome-dependent changes to methods, parameters, scenarios, seeds, counts or primary contrasts."
+}

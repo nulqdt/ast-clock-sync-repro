@@ -1,0 +1,20 @@
+[
+  {
+    "path": "data/raw/code_mgex_qc_sample/COD0MGXFIN_20252050000_01D_05M_ORB.SP3.gz",
+    "provider_url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20252050000_01D_05M_ORB.SP3.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20252050000_01D_05M_ORB.SP3.gz",
+    "provider_listing_md5": "b35ea269490c0ece788a75f2af0cc2ba",
+    "sha256": "17066fb1761c4b37cb278e8815a3f8a838b74d1a608d019fba5143c9e7a63764",
+    "bytes": 966250,
+    "role": "exploratory quality check only; not an unseen test day"
+  },
+  {
+    "path": "data/raw/code_mgex_qc_sample/COD0MGXFIN_20252050000_01D_30S_CLK.CLK.gz",
+    "provider_url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20252050000_01D_30S_CLK.CLK.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20252050000_01D_30S_CLK.CLK.gz",
+    "provider_listing_md5": "1481201a550de3bb3a17bd4f9b162df1",
+    "sha256": "9018f414235594a56190c1ccba11012ed716b5328ed392920d135a84563f2958",
+    "bytes": 5252730,
+    "role": "exploratory quality check only; not an unseen test day"
+  }
+]

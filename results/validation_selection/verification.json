@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "ALL_REGISTERED_VALIDATION_OUTPUTS_RECOMPUTED",
+  "input_records": 36,
+  "outputs": 4860,
+  "identity": {
+    "protocol_sha256": "223a9b738b903374a9ed6b496ced7ad8cabaae95720a8af1cbf2d309a48c24da",
+    "source_sha256": {
+      "src/run_validation_selection.py": "b8fda6d60fb5841e53cca8dc78986bca63e10d815776b6e0d761e8332e8ca52d",
+      "src/prepare_validation_products.py": "763043078f267288b471e2cbf3f61413973d1b92f4eb25654fc3f589e2e2ab65",
+      "src/prepare_development_products.py": "c8573f53199245c9797a9077b57d645970ad0c54c7a41a7f5b20408fae826a07",
+      "src/product_observations.py": "cf7bfe867d215d52ae0b90b7fe0bba043ec4818908468a71e7f5c57146cdb599",
+      "src/dynamic_link_transport.py": "99dca020015e7a4e85da26c28a856f787815ba55635809b8dcbda94f26023f21",
+      "src/link_scheduler.py": "75a8433ee76514340039438e53d08055351644afbaa8bd69392ce2ecda730f67",
+      "src/coherence_history_observer.py": "8b63fb41f579987f7ef7c9aece29aa4241d3a9746191d9885a974484a20270c8",
+      "src/external_filter_observers.py": "c64cef84a4f34a1bea5dbb4f7652120ab688401680e5b5797ead927c8286bfe8",
+      "src/run_external_baseline_development.py": "ae0150f50247638e83ef2c84ec43c30a5644f1caa5e57941a110ff0496957e7f",
+      "baseline/实验/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
+      "baseline/实验/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
+      "baseline/实验/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
+    },
+    "dependency_protocol_sha256": {
+      "configs/dynamic_development_protocol.json": "98d48782e2cc4f2e7feee7a9436c1a80fadf123bcbf3541ebbe257c8350719b7",
+      "configs/external_baseline_development.json": "c846aba4dd0cf48f8e83d8cfd4686d5b3ea282f9365ae04495394783cf4d102d",
+      "configs/coherence_history_development.json": "253ff27ccf9c2e3d1ac436dfbcc8c1cc473b06398e41750178f221bac44003c5"
+    },
+    "product_manifest_sha256": "4a4102953117ebabec931a468212ab2e70ca2fb7ed9aaec9a00616cfa08b0954"
+  },
+  "completed_utc": "2026-11-17T15:34:04.328901+00:00",
+  "metrics_sha256": "66411f40e048adbe69ea04b6dbe9ca0036181ce4b21b05cbdd4e1575738ca331",
+  "records_sha256": "12436d336e823759db18aa9cda30df2ad9a130de96fc633b47e935d8c8d982a4",
+  "numerical_tolerance": {
+    "rtol": 1e-10,
+    "atol": 1e-11
+  }
+}

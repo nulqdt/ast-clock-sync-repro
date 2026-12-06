@@ -1,0 +1,25 @@
+date,date_role,intervention,target_detail,realizations,lpinv_d_rms_0_15_ns,omco_tail_mean_ns,omco_tail_min_ns,omco_tail_max_ns,omco_not_attained
+2025-07-10,failing_development,baseline,none,1,9.943,38.6978,38.6978,38.6978,1
+2025-07-10,failing_development,neutralize_E14_E11,"E14,E11->median",1,1.3011,0.0293,0.0293,0.0293,0
+2025-07-10,failing_development,neutralize_E14_only,E14->median,1,3.961,0.0292,0.0292,0.0292,0
+2025-07-24,failing_development,baseline,none,1,7.9648,12.3561,12.3561,12.3561,1
+2025-07-24,failing_development,neutralize_E14_E11,"E14,E11->median",1,0.9914,0.0289,0.0289,0.0289,0
+2025-07-24,failing_development,neutralize_E14_only,E14->median,1,3.5222,0.0288,0.0288,0.0288,0
+2025-08-10,failing_development,baseline,none,1,7.2084,34.0938,34.0938,34.0938,1
+2025-08-10,failing_development,neutralize_E14_E11,"E14,E11->median",1,0.9702,0.029,0.029,0.029,0
+2025-08-10,failing_development,neutralize_E14_only,E14->median,1,3.3602,0.0291,0.0291,0.0291,0
+2025-08-24,failing_development,baseline,none,1,7.6529,25.2344,25.2344,25.2344,1
+2025-08-24,failing_development,neutralize_E14_E11,"E14,E11->median",1,1.0279,0.0295,0.0295,0.0295,0
+2025-08-24,failing_development,neutralize_E14_only,E14->median,1,4.0153,0.0295,0.0295,0.0295,0
+2025-12-10,failing_reserved,baseline,none,10,7.7879,15.2575,14.615,15.7815,10
+2025-12-10,failing_reserved,neutralize_E14_E11,"E14,E11->median",10,1.3994,0.029,0.0277,0.0308,0
+2025-12-10,failing_reserved,neutralize_E14_only,E14->median,10,2.2281,0.0291,0.0277,0.031,0
+2025-12-24,failing_reserved,baseline,none,10,9.5803,35.835,34.4553,37.6499,10
+2025-12-24,failing_reserved,neutralize_E14_E11,"E14,E11->median",10,0.7198,0.0288,0.0276,0.0297,0
+2025-12-24,failing_reserved,neutralize_E14_only,E14->median,10,2.3338,0.0289,0.0277,0.0299,0
+2025-11-10,passing_reserved,baseline,none,10,5.2163,0.0288,0.028,0.0298,0
+2025-11-10,passing_reserved,swap_E11_to_E14_neighbor,swap E11<->E13 (E14 nbr),10,8.6246,9.6748,9.2899,9.9677,10
+2025-11-10,passing_reserved,inject_dipole_on_normal_pair,"neutralize E14/E11 + inject +13.70/+5.00 on (E13,E15)",10,8.6584,7.5145,6.9534,8.1706,10
+2025-11-24,passing_reserved,baseline,none,10,5.3997,0.029,0.0278,0.0301,0
+2025-11-24,passing_reserved,swap_E11_to_E14_neighbor,swap E11<->E21 (E14 nbr),10,8.6497,0.7139,0.4584,1.1392,10
+2025-11-24,passing_reserved,inject_dipole_on_normal_pair,"neutralize E14/E11 + inject +13.70/+5.00 on (E10,E16)",10,9.7757,48.2482,47.4995,50.1202,10

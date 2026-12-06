@@ -1,0 +1,70 @@
+{
+  "registered_utc": "2026-11-17T21:00:46.382995+00:00",
+  "role": "previously_used_date_sensitivity",
+  "dates": [
+    "2025-01-01",
+    "2025-01-02",
+    "2025-01-03",
+    "2025-01-04"
+  ],
+  "systems": [
+    "gps",
+    "galileo"
+  ],
+  "centers": [
+    "CODE",
+    "GFZ"
+  ],
+  "scenarios": [
+    "normal",
+    "clock_jump",
+    "storm_100"
+  ],
+  "repetitions": 5,
+  "network": "T0_geometry",
+  "original_methods": [
+    "robust",
+    "ea_adts",
+    "recovery_huber",
+    "no_history"
+  ],
+  "candidate_methods": [
+    "chr"
+  ],
+  "selected_external": [
+    {
+      "method": "kalman_q0.001_a0.5",
+      "family": "kalman",
+      "q": 0.001,
+      "alpha": 0.5
+    },
+    {
+      "method": "student_t_q0.001_a0.5",
+      "family": "student_t",
+      "q": 0.001,
+      "alpha": 0.5
+    }
+  ],
+  "method_order": [
+    "robust",
+    "ea_adts",
+    "recovery_huber",
+    "no_history",
+    "chr",
+    "kalman_q0.001_a0.5",
+    "student_t_q0.001_a0.5"
+  ],
+  "paired_input_records": 120,
+  "outputs": 1680,
+  "formal_design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "objective": "Compare the response to clock-product choice at fixed PRNs, CODE geometry, seeds, disturbances and observer parameters.",
+  "scope": "Four previously used January dates; a sensitivity comparison, not independent holdout testing. Center differences do not establish clock accuracy.",
+  "pairing": "A record contains both centers under the same shared observation-noise and availability streams. Clock truth and generated relative phase differ by center.",
+  "reporting": "Per-center and per-date/system means, medians, upper quantiles, nonattainment and capped confirmation; report paired CODE-minus-GFZ differences and changes in method-minus-Huber contrasts.",
+  "dependencies": {
+    "src/run_matched_center_study.py": "f7e5f91e8ab50913ba013b86216f2127ae3b8cf1c1791e2689a67b25418a9ef7",
+    "src/prepare_matched_products.py": "715ff5356bcbf3d139b7d9f9b1ac7105da02671bfb0524f7cb57d3f05847540c",
+    "configs/matched_products.csv": "53cb913fd4ff96fda959f6baf1b8055fa5cedf6a8ea012d211d0de6cbc4b9fc0",
+    "data/raw/code_matched_prior_provenance.json": "0b669513e1b1859557363abaf67b31115dfc2be54c7a3b72dbaec9237ac95587"
+  }
+}

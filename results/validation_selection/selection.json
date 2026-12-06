@@ -1,0 +1,61 @@
+{
+  "status": "VALIDATION_SELECTION_COMPLETE",
+  "protocol_sha256": "223a9b738b903374a9ed6b496ced7ad8cabaae95720a8af1cbf2d309a48c24da",
+  "metrics_sha256": "66411f40e048adbe69ea04b6dbe9ca0036181ce4b21b05cbdd4e1575738ca331",
+  "records_sha256": "12436d336e823759db18aa9cda30df2ad9a130de96fc633b47e935d8c8d982a4",
+  "complete_numeric_replay_pass": true,
+  "selected": [
+    {
+      "family": "kalman",
+      "method": "kalman_q0.001_a0.5",
+      "q": 0.001,
+      "alpha": 0.5,
+      "records": 180,
+      "selection_score_ns": 0.6053805273166416,
+      "tail_mean_ns": 0.20691724852826213,
+      "post_p99_mean_ns": 1.8496690412092045,
+      "restricted_confirmation_mean_s": 3314.3333333333335,
+      "attained": 148,
+      "not_attained": 32,
+      "rank_within_family": 1,
+      "selected": true
+    },
+    {
+      "family": "student_t",
+      "method": "student_t_q0.001_a0.5",
+      "q": 0.001,
+      "alpha": 0.5,
+      "records": 180,
+      "selection_score_ns": 1.1101227303371544,
+      "tail_mean_ns": 0.36110888144803444,
+      "post_p99_mean_ns": 3.472798602185608,
+      "restricted_confirmation_mean_s": 2867.0,
+      "attained": 157,
+      "not_attained": 23,
+      "rank_within_family": 1,
+      "selected": true
+    }
+  ],
+  "criterion": {
+    "primary": "Arithmetic mean of per-record post-fault mean phase RMSE in ns.",
+    "formula": "J(theta) = (1/180) sum_{date,system,scenario,network} mean_{t>=7200 s} RMSE_phase(t;theta).",
+    "rationale": "A common physical-unit integrated-error criterion accounts for both transient and persistent errors; it gives each registered date/system/scenario/network equal weight.",
+    "sort_columns": [
+      "selection_score_ns",
+      "tail_mean_ns",
+      "post_p99_mean_ns",
+      "restricted_confirmation_mean_s",
+      "q",
+      "alpha"
+    ],
+    "ties": "Exact numerical ties only; then tail mean, mean post-fault p99, restricted confirmation mean, smaller q, smaller alpha.",
+    "direction": "Minimize every sort column; choose exactly one global setting per family.",
+    "comparators": "All original and candidate parameters fixed from development, without validation retuning.",
+    "separate_outcomes": "Report threshold attainment, capped confirmation time, late-window RMSE and post-fault quantiles separately; primary score is not a universal safety criterion.",
+    "nonfinite": "Abort and retain all partial records; investigate numerical failure before any selection. No dropped runs or replacement seeds."
+  },
+  "scope": "Fixed-grid parameter-selection validation on three diagnostic scenarios, five networks, four CODE dates and three separate constellations, one disturbance realization per cell. Not a final reserved test or the full eight-scenario E1 study; no population failure-rate confidence interval is claimed.",
+  "reserved_test_used": false,
+  "chr_selected": false,
+  "candidate_status": "Fixed candidate and ablations assessed without validation retuning; no superiority decision is implied."
+}

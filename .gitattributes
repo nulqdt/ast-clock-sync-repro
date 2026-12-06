@@ -1,0 +1,15 @@
+*.py text eol=lf
+*.m text eol=lf
+
+# Scientific verification uses byte-level SHA-256, including original line endings.
+src/coherence_history_observer.py -text !eol whitespace=cr-at-eol
+src/test_observer_contract.py -text !eol whitespace=cr-at-eol
+configs/*_protocol.json -text whitespace=cr-at-eol
+configs/external_baseline_development.json -text whitespace=cr-at-eol
+configs/coherence_history_development.json -text whitespace=cr-at-eol
+configs/development_mechanism_diagnostics.json -text whitespace=cr-at-eol
+configs/final_study_design.json -text whitespace=cr-at-eol
+configs/final_study_freeze.json -text whitespace=cr-at-eol
+configs/dataset_manifest.csv -text whitespace=cr-at-eol
+configs/*_products.csv -text whitespace=cr-at-eol
+reports/Data_Manifest.csv text eol=lf

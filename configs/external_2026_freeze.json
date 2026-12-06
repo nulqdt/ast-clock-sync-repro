@@ -1,0 +1,261 @@
+{
+  "status": "FROZEN_BEFORE_2026_EXTERNAL_OUTCOMES",
+  "frozen_utc": "2026-12-03T17:11:54.965674+00:00",
+  "dates_4h": [
+    "2026-01-10",
+    "2026-01-24",
+    "2026-02-10",
+    "2026-02-24",
+    "2026-03-10",
+    "2026-03-24",
+    "2026-04-10",
+    "2026-04-24",
+    "2026-05-10",
+    "2026-05-24",
+    "2026-06-10",
+    "2026-06-24",
+    "2026-07-10",
+    "2026-07-24",
+    "2026-08-10",
+    "2026-08-24",
+    "2026-09-10",
+    "2026-09-24",
+    "2026-10-10",
+    "2026-10-24"
+  ],
+  "dates_24h": [
+    "2026-01-10",
+    "2026-03-10",
+    "2026-05-10",
+    "2026-07-10",
+    "2026-09-10",
+    "2026-10-10"
+  ],
+  "dates_matched_gfz": [
+    "2026-01-10",
+    "2026-03-10",
+    "2026-05-10",
+    "2026-07-10",
+    "2026-09-10",
+    "2026-10-10"
+  ],
+  "systems": [
+    "gps",
+    "galileo",
+    "bds3"
+  ],
+  "core_scenarios": [
+    "normal",
+    "clock_jump",
+    "frequency_010",
+    "bias_5sigma",
+    "storm_100"
+  ],
+  "core_networks": [
+    "T0_geometry",
+    "T1_cap4",
+    "T1_cap1",
+    "T2_cap4",
+    "T2_cap1"
+  ],
+  "core_repetitions": 3,
+  "randomized_scenarios": [
+    "rand_jump",
+    "rand_freq",
+    "rand_compound"
+  ],
+  "randomized_networks": [
+    "T0_geometry",
+    "T1_cap4",
+    "T1_cap1",
+    "T2_cap4"
+  ],
+  "randomized_repetitions": 3,
+  "long24h_scenarios": [
+    "normal",
+    "rand_compound"
+  ],
+  "long24h_networks": [
+    "T0_geometry",
+    "T1_cap4"
+  ],
+  "long24h_repetitions": 1,
+  "matched_gfz_scenarios": [
+    "normal",
+    "clock_jump",
+    "storm_100"
+  ],
+  "matched_gfz_networks": [
+    "T0_geometry",
+    "T1_cap4"
+  ],
+  "matched_gfz_repetitions": 2,
+  "oosm_sensitivity_scenarios": [
+    "normal",
+    "clock_jump",
+    "storm_100"
+  ],
+  "oosm_sensitivity_networks": [
+    "T2_cap4",
+    "T2_cap1"
+  ],
+  "oosm_sensitivity_repetitions": 1,
+  "methods": [
+    "fixed",
+    "robust",
+    "ea_adts",
+    "recovery_huber",
+    "kalman_q0.001_a0.5",
+    "student_t_q0.001_a0.5",
+    "dkcf",
+    "rdif",
+    "bdsr",
+    "bdsr_async",
+    "bdsr_async_plus"
+  ],
+  "constructive_locked_config": {
+    "bdsr": {
+      "drift_scale_floor_ratio": 0.5,
+      "drift_release_gate_floor_multiple": 1.5,
+      "drift_slope_consistency_floor_multiple": 3.0,
+      "precision_weighted_center": true,
+      "async_window": 0,
+      "async_drift_prop_sd": 0.25
+    },
+    "bdsr_async": {
+      "drift_scale_floor_ratio": 0.5,
+      "drift_release_gate_floor_multiple": 1.5,
+      "drift_slope_consistency_floor_multiple": 3.0,
+      "precision_weighted_center": true,
+      "async_window": 8,
+      "async_drift_prop_sd": 0.25
+    },
+    "bdsr_async_plus": {
+      "drift_scale_floor_ratio": 0.5,
+      "drift_release_gate_floor_multiple": 1.5,
+      "drift_slope_consistency_floor_multiple": 3.0,
+      "precision_weighted_center": true,
+      "async_window": 8,
+      "async_drift_prop_sd": 0.25,
+      "edge_memory_q_ns": 0.001,
+      "edge_memory_nu": 3.0,
+      "edge_memory_gain": 0.5,
+      "quorum_threshold": 0.5,
+      "quorum_warmup_steps": 30
+    }
+  },
+  "sota_locked_config": {
+    "dkcf": {
+      "process_sd_ns_per_step": 0.001,
+      "consensus_gain": 0.2,
+      "initial_phase_sd_ns": 10.0,
+      "initial_drift_sd_ns_per_step": 10.0
+    },
+    "rdif": {
+      "process_sd_ns_per_step": 0.01,
+      "huber_c": 4.0,
+      "consensus_gain": 0.0,
+      "irls_iters": 2,
+      "initial_phase_sd_ns": 10.0,
+      "initial_drift_sd_ns_per_step": 10.0
+    }
+  },
+  "edge_filter_locked_config": {
+    "kalman": {
+      "process_sd_ns_per_step": 0.001,
+      "consensus_gain": 0.5
+    },
+    "student_t": {
+      "process_sd_ns_per_step": 0.001,
+      "consensus_gain": 0.5,
+      "nu": 3.0
+    }
+  },
+  "statistical_plan": {
+    "bootstrap_level": "hierarchical_date_cluster",
+    "independent_date_clusters": 20,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 2026120301,
+    "multiple_comparison_adjustment": "Holm-Bonferroni",
+    "primary_contrasts": [
+      {
+        "network": "T0_geometry",
+        "scenario": "normal",
+        "method": "bdsr_async_plus",
+        "comparator": "ea_adts",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "network": "T0_geometry",
+        "scenario": "clock_jump",
+        "method": "bdsr",
+        "comparator": "robust",
+        "metric": "restricted_confirmation_s"
+      },
+      {
+        "network": "T0_geometry",
+        "scenario": "storm_100",
+        "method": "bdsr_async_plus",
+        "comparator": "recovery_huber",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "network": "T0_geometry",
+        "scenario": "storm_100",
+        "method": "bdsr_async_plus",
+        "comparator": "rdif",
+        "metric": "post_fault_mean_rmse_ns"
+      },
+      {
+        "network": "T0_geometry",
+        "scenario": "rand_compound",
+        "method": "bdsr_async_plus",
+        "comparator": "dkcf",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "network": "T1_cap4",
+        "scenario": "storm_100",
+        "method": "bdsr_async_plus",
+        "comparator": "student_t_q0.001_a0.5",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "network": "T1_cap1",
+        "scenario": "storm_100",
+        "method": "bdsr_async_plus",
+        "comparator": "bdsr_async",
+        "metric": "offline_attained"
+      },
+      {
+        "network": "T2_cap4",
+        "scenario": "storm_100",
+        "method": "bdsr_async_plus",
+        "comparator": "bdsr_async",
+        "metric": "offline_attained"
+      },
+      {
+        "network": "T2_cap1",
+        "scenario": "clock_jump",
+        "method": "bdsr_async_plus",
+        "comparator": "bdsr_async",
+        "metric": "offline_attained"
+      }
+    ]
+  },
+  "source_sha256": {
+    "src/constructive_observers.py": "23c9519378587afa555ec8433aed3ee5af33cedb01bcb2fd2c5b3998a6450311",
+    "src/external_sota_observers.py": "76a8019ab2a0a8f3fd0b37f3447f67826d5aa219de017675ade09bc47d326b4b",
+    "src/external_filter_observers.py": "c64cef84a4f34a1bea5dbb4f7652120ab688401680e5b5797ead927c8286bfe8",
+    "src/aerospace_metrics_helper.py": "84a1eecbfe0c45cdbf2709cefbb5976b6cbb00ebe98e6c8b1c66d31d2f43361a",
+    "src/product_observations.py": "cf7bfe867d215d52ae0b90b7fe0bba043ec4818908468a71e7f5c57146cdb599",
+    "src/dynamic_link_transport.py": "99dca020015e7a4e85da26c28a856f787815ba55635809b8dcbda94f26023f21",
+    "src/link_scheduler.py": "75a8433ee76514340039438e53d08055351644afbaa8bd69392ce2ecda730f67",
+    "src/formal_study.py": "b5523fcae4dfe66cfbe750bf3a01368007c29658a91865662af95cc23abb01c4",
+    "src/prepare_external_2026_products.py": "141f9a3bcec0307f12f6414ad46d158f365d740859b3bd678464a6246598fa03",
+    "baseline/实验/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
+    "baseline/实验/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
+    "baseline/实验/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
+  },
+  "products_manifest_sha256": "50ddbfc2ee3b183fbc9dec010e77e1a139422ecc8a501a98b4c5632de2214fcb"
+}

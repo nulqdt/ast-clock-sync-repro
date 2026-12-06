@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "runs": 99,
+  "protocol_sha256": "7e8dfa84cf9a6ae4111ff8790af0ef48c96d08e2a2632686e3f022180bfd9f88",
+  "metrics_sha256": "05c2091c8610e3c04d97be97a96c786a66af47b2463d4d9e2e57258e0dc4a850",
+  "summary_sha256": "a7ab7cb259449e61d4c4f1270207cfa72f9e72dddc1a0cfdd95f336d34b2c2d5",
+  "completed_utc": "2026-11-18T15:12:56.878211+00:00",
+  "saved_trajectories_matched": true,
+  "scope": "Measured local implementation cost; timing is not numerically reproducible across hardware or executions."
+}

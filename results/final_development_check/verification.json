@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "ALL_REGISTERED_OUTPUTS_RECOMPUTED",
+  "role": "development_check",
+  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "input_records": 24,
+  "outputs": 1320,
+  "metrics_sha256": "e14c9ef55ad600db2fcb6d225dd5cc900da06a9eadd45d49f1cd80f73e1f145b",
+  "records_sha256": "45835c96607b253e1586146faebd9616208b705e8a5c39a5d939428cc47aca84",
+  "completed_utc": "2026-11-17T20:53:36.272279+00:00",
+  "rtol": 1e-10,
+  "atol": 1e-11
+}

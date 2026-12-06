@@ -1,0 +1,3 @@
+﻿input,epochs,nodes,hypothetical_terminals,max_selected_degree,selected_link_slots,node_slots_below_three_neighbors,scope
+baseline/实验/data/prepared/20250102.npz,480,31,1,1,6717,14880,scheduler constraint check using baseline candidate graph; not a synchronization performance experiment
+baseline/实验/data/prepared/20250102.npz,480,31,4,4,28304,346,scheduler constraint check using baseline candidate graph; not a synchronization performance experiment

@@ -1,0 +1,31 @@
+{
+  "status": "DEVELOPMENT_CANDIDATE_REGISTERED_BEFORE_OUTCOME_COMPUTATION",
+  "name": "Coherence-gated history release",
+  "short_name": "CHR",
+  "motivation": "Four Galileo development records improve after history removal while graph connectivity differs despite appreciable node incoming weight. Test conditional history release rather than unconditional removal.",
+  "input_manifest": "results/dynamic_development/records.csv",
+  "input_records": 36,
+  "networks": ["T0_geometry", "T1_cap4", "T1_cap1", "T2_cap4", "T2_cap1"],
+  "arms": [
+    {"name":"chr","release_enabled":true,"hold_steps":3,"method":"ea_adts"},
+    {"name":"chr_one_round","release_enabled":true,"hold_steps":1,"method":"ea_adts"},
+    {"name":"no_history","release_enabled":false,"hold_steps":3,"method":"no_history"}
+  ],
+  "new_outputs": 540,
+  "reference_methods": ["ea_adts","robust","recovery_huber"],
+  "parameters": {"minimum_neighbors":3,"support_fraction":0.6,"magnitude_sigma":6.0,"compatibility_sigma":3.0,"history_release_value":1.0},
+  "rule": [
+    "Use the frozen current predicted state and currently admitted edges only. Exclude quarantined and probationary nodes.",
+    "At each node orient phase innovations toward that node and take their median. Each incident nominal scale is max(original scale floor, sqrt(declared measurement variance)).",
+    "The median magnitude must exceed six times the median nominal scale. At least three peers and 60 percent of admitted peers must differ from this median by at most three incident nominal scales.",
+    "Require the same median sign in three consecutive supporting rounds. A missing, incompatible or opposite-sign round resets the count.",
+    "Before the ordinary coupling update, set history to one only on coherent supported edges. Then apply unchanged quality normalization, current Huber, admission, probation, bounded weights, ordinary update and history recursion.",
+    "No phase or drift reset is added. Original recovery remains unchanged. No truth, fault label or network RMSE is available online."
+  ],
+  "communication": "Current endpoint predictions and incident measurements are already available to the original observer. Nodes exchange one release Boolean per fresh edge; either endpoint can request the symmetric history reset. Payload is at most two extra Boolean flags per accepted undirected edge, excluding packet overhead.",
+  "limits": "Three same-epoch supporting neighbors remain necessary. This candidate does not fuse delayed observations across slots. A coherent node-correlated measurement bias can resemble a node prediction error; release is not a proof of observation validity.",
+  "boundedness": "History remains in [original floor,1]. Existing nonnegative c and w=c/(1+max endpoint c-sums) retain each weighted degree below one. This upper bound alone is not a global convergence proof for the hybrid system.",
+  "selection": "One main candidate, a one-round persistence ablation and unconditional history removal. No parameter search in this development calculation.",
+  "validation_dates_used": false,
+  "reserved_test_execution_allowed": false
+}

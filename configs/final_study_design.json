@@ -1,0 +1,372 @@
+{
+  "status": "REGISTERED_BEFORE_RESERVED_OUTCOMES",
+  "registered_utc": "2026-11-17T20:48:10.840881+00:00",
+  "reserved_dates": [
+    "2025-11-10",
+    "2025-11-24",
+    "2025-12-10",
+    "2025-12-24"
+  ],
+  "systems": [
+    "gps",
+    "galileo",
+    "bds3"
+  ],
+  "networks": [
+    "T0_geometry",
+    "T1_cap4",
+    "T1_cap1",
+    "T2_cap4",
+    "T2_cap1"
+  ],
+  "development_check_date": "2025-07-10",
+  "scenarios": [
+    {
+      "name": "normal",
+      "parent_definition": "normal",
+      "hypothesis": "Nominal product-driven tracking with uniform declared observation precision.",
+      "observation_definition": {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 10,
+        "name": "normal",
+        "family": "reference"
+      },
+      "repetitions_per_date_system": 10,
+      "frequency_step_ns_per_sample": 0.0,
+      "frequency_node_index": 0
+    },
+    {
+      "name": "heterogeneous_5",
+      "parent_definition": "heterogeneous_5",
+      "hypothesis": "Unequal terminal or link precision: known standard-deviation classes in ratio 1:sqrt(5):5.",
+      "observation_definition": {
+        "heterogeneous": true,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 5.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 10,
+        "name": "heterogeneous_5",
+        "family": "quality"
+      },
+      "repetitions_per_date_system": 10,
+      "frequency_step_ns_per_sample": 0.0,
+      "frequency_node_index": 0
+    },
+    {
+      "name": "clock_jump",
+      "parent_definition": "clock_jump",
+      "hypothesis": "Concurrent timing-state discontinuities on three nodes, testing phase reacquisition.",
+      "observation_definition": {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": true,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 10,
+        "name": "clock_jump",
+        "family": "jump"
+      },
+      "repetitions_per_date_system": 10,
+      "frequency_step_ns_per_sample": 0.0,
+      "frequency_node_index": 0
+    },
+    {
+      "name": "frequency_010",
+      "parent_definition": "normal",
+      "hypothesis": "A persistent fractional-frequency step on the first ordered node, testing drift tracking without a phase reset label.",
+      "observation_definition": {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 10,
+        "name": "frequency_010",
+        "family": "frequency_step"
+      },
+      "repetitions_per_date_system": 10,
+      "frequency_step_ns_per_sample": 0.1,
+      "frequency_node_index": 0
+    },
+    {
+      "name": "bias_5sigma",
+      "parent_definition": "bias_5sigma",
+      "hypothesis": "Persistent signed and geometry-dependent link bias, representing unresolved delay calibration over the whole window.",
+      "observation_definition": {
+        "heterogeneous": true,
+        "bias_scale": 5,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 10,
+        "name": "bias_5sigma",
+        "family": "systematic"
+      },
+      "repetitions_per_date_system": 10,
+      "frequency_step_ns_per_sample": 0.0,
+      "frequency_node_index": 0
+    },
+    {
+      "name": "node_burst_only",
+      "parent_definition": "storm_100",
+      "hypothesis": "Intermittent node-associated degradation of timing observations and conditional packet loss.",
+      "observation_definition": {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.0,
+        "jump": false,
+        "noise_model": "node_burst",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 100.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 10,
+        "name": "node_burst_only",
+        "family": "node_correlated_burst",
+        "phase_event": false,
+        "noise_event_start_s": 7200.0,
+        "noise_event_end_s": 10800.0,
+        "bad_node_probability": 0.1,
+        "bad_duration_samples": 10,
+        "conditional_blackout_probability": 0.15
+      },
+      "repetitions_per_date_system": 10,
+      "frequency_step_ns_per_sample": 0.0,
+      "frequency_node_index": 0
+    },
+    {
+      "name": "block_70",
+      "parent_definition": "block_70",
+      "hypothesis": "A fixed randomly selected 70% of opportunity edges unavailable during a 30-minute service outage.",
+      "observation_definition": {
+        "heterogeneous": false,
+        "bias_scale": 0.0,
+        "failure_rate": 0.7,
+        "jump": false,
+        "noise_model": "gaussian",
+        "outlier_probability": 0.0,
+        "outlier_sd_multiplier": 1.0,
+        "quality_ratio": 1.0,
+        "deletion_mode": "block",
+        "gradient": false,
+        "runs": 10,
+        "name": "block_70",
+        "family": "block_deletion"
+      },
+      "repetitions_per_date_system": 10,
+      "frequency_step_ns_per_sample": 0.0,
+      "frequency_node_index": 0
+    },
+    {
+      "name": "storm_100",
+      "parent_definition": "storm_100",
+      "hypothesis": "Combined phase steps, heterogeneous link precision, persistent bias, node-associated bursts and outages.",
+      "observation_definition": {
+        "heterogeneous": true,
+        "bias_scale": 1.0,
+        "failure_rate": 0.3,
+        "jump": true,
+        "noise_model": "node_burst",
+        "outlier_probability": 0.1,
+        "outlier_sd_multiplier": 100.0,
+        "quality_ratio": 5.0,
+        "deletion_mode": "iid",
+        "gradient": false,
+        "runs": 30,
+        "name": "storm_100",
+        "family": "mixed_correlated_stress",
+        "phase_event": true,
+        "noise_event_start_s": 7200.0,
+        "noise_event_end_s": 10800.0,
+        "bad_node_probability": 0.1,
+        "bad_duration_samples": 10,
+        "conditional_blackout_probability": 0.15
+      },
+      "repetitions_per_date_system": 30,
+      "frequency_step_ns_per_sample": 0.0,
+      "frequency_node_index": 0
+    }
+  ],
+  "original_controls": [
+    "consensus",
+    "fixed",
+    "robust",
+    "ea_adts",
+    "recovery_huber",
+    "quality_huber",
+    "no_history"
+  ],
+  "candidate_arms": [
+    "chr",
+    "chr_one_round"
+  ],
+  "selected_external": [
+    {
+      "method": "kalman_q0.001_a0.5",
+      "family": "kalman",
+      "q": 0.001,
+      "alpha": 0.5
+    },
+    {
+      "method": "student_t_q0.001_a0.5",
+      "family": "student_t",
+      "q": 0.001,
+      "alpha": 0.5
+    }
+  ],
+  "method_order": [
+    "consensus",
+    "fixed",
+    "robust",
+    "ea_adts",
+    "recovery_huber",
+    "quality_huber",
+    "no_history",
+    "chr",
+    "chr_one_round",
+    "kalman_q0.001_a0.5",
+    "student_t_q0.001_a0.5"
+  ],
+  "reserved_input_records": 1200,
+  "reserved_outputs": 66000,
+  "development_check_inputs": 24,
+  "development_check_outputs": 1320,
+  "allocation": "Ten independent disturbance realizations per ordinary date-system-scenario cell, thirty for mixed stress; fixed before reserved outcomes. No precision-based or result-dependent stopping.",
+  "units": {
+    "phase": "ns",
+    "saved_drift": "ns per 30-s step",
+    "reference_drift": "ns/s",
+    "frequency_step_fractional": 3.3333333333333335e-12,
+    "reference_ns": 0.08339102379953801
+  },
+  "metrics": {
+    "physical_threshold_ns": 0.16678204759907603,
+    "hold_samples": 15,
+    "confirmation_offset_s": 420.0,
+    "confirmation_horizon_s": 7170.0,
+    "evaluation_anchor_s": 7200.0,
+    "disturbance_comparison_window_s": [
+      7200.0,
+      10800.0
+    ],
+    "late_window_samples": 100,
+    "nominal_interpretation": "The 7200-s anchor is an evaluation convention in scenarios without a timed fault; it is not a physical recovery event.",
+    "censoring": "Use first 15-point interval satisfying the physical threshold. Confirmation is its end, 420 s after onset. Nonattainment is reported separately; capped confirmation equals 7170 s."
+  },
+  "statistics": {
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261117,
+    "primary_contrasts": [
+      {
+        "scenario": "clock_jump",
+        "network": "T0_geometry",
+        "method": "recovery_huber",
+        "comparator": "robust",
+        "metric": "restricted_confirmation_s"
+      },
+      {
+        "scenario": "clock_jump",
+        "network": "T0_geometry",
+        "method": "ea_adts",
+        "comparator": "robust",
+        "metric": "restricted_confirmation_s"
+      },
+      {
+        "scenario": "storm_100",
+        "network": "T0_geometry",
+        "method": "ea_adts",
+        "comparator": "robust",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "scenario": "storm_100",
+        "network": "T0_geometry",
+        "method": "recovery_huber",
+        "comparator": "robust",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "scenario": "storm_100",
+        "network": "T0_geometry",
+        "method": "chr",
+        "comparator": "ea_adts",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "scenario": "storm_100",
+        "network": "T0_geometry",
+        "method": "chr",
+        "comparator": "ea_adts",
+        "metric": "not_attained"
+      }
+    ],
+    "pairing": "Same date, constellation, scenario, repetition and network for each method comparison.",
+    "interval": "Unadjusted marginal 95% paired percentile bootstrap; resample realizations within each of twelve fixed date-system strata and weight strata equally. Conditional Monte Carlo uncertainty, not uncertainty over the orbital population.",
+    "interpretation": "Report full distributions, nonattainment and per-system results. The six intervals do not constitute a simultaneous familywise claim or a universal method ranking."
+  },
+  "observation_scope": "Reference trajectories are CODE precise estimated products. Relative observations are constructed with declared stress. Node correlation means shared burst volatility and availability, not a common additive electromagnetic signal.",
+  "node_burst_scope": "The isolated node-burst case retains the existing 0.15 conditional blackout probability, but removes the separate 0.3 deletion, phase steps, bias and quality heterogeneity. It isolates the node-associated failure package, not noise alone.",
+  "design_basis": "Retain original physical scales and mechanism stress levels; frequency increment is the existing 0.1 ns/sample prior-study setting. These are controlled test amplitudes, not measured hardware failure magnitudes.",
+  "online_information": "No true state, injected-fault label or future observation enters any observer. Late packets are recorded and excluded from all current-epoch observer updates.",
+  "candidate_policy": "One fixed three-round CHR candidate and its one-round ablation; no variant, parameter or seed may be changed after viewing reserved outcomes.",
+  "source_sha256": {
+    "src/formal_study.py": "b5523fcae4dfe66cfbe750bf3a01368007c29658a91865662af95cc23abb01c4",
+    "src/register_final_study.py": "ac9e292b40bf19c9d26ebecd92004627ad863df9be2ce2184881437a1a2d2b78",
+    "src/prepare_final_products.py": "eff819a8992337486a82fe9bba60cf3f4732632502b083b29751e4f10db15de0",
+    "src/run_final_study.py": "7faab8b6dac6cbe993a110e0ae6faabe0632b1f940484eaf7958d86b58174243",
+    "src/summarize_final_study.py": "3479c98821805b72bb7142743e456409fb8819ab508d7cbeda8012acf454b091",
+    "src/test_formal_study.py": "539d3cd305b57deb90d706c523ec820354045366b76eb7e8b78255491ac20543",
+    "src/prepare_development_products.py": "c8573f53199245c9797a9077b57d645970ad0c54c7a41a7f5b20408fae826a07",
+    "src/product_observations.py": "cf7bfe867d215d52ae0b90b7fe0bba043ec4818908468a71e7f5c57146cdb599",
+    "src/dynamic_link_transport.py": "99dca020015e7a4e85da26c28a856f787815ba55635809b8dcbda94f26023f21",
+    "src/link_scheduler.py": "75a8433ee76514340039438e53d08055351644afbaa8bd69392ce2ecda730f67",
+    "src/run_dynamic_development.py": "d8c1136fd20232b762a7b8ab2c2470f7a17a1eec63c6ae3dfeeb007476945eb6",
+    "src/run_validation_selection.py": "b8fda6d60fb5841e53cca8dc78986bca63e10d815776b6e0d761e8332e8ca52d",
+    "src/run_external_baseline_development.py": "ae0150f50247638e83ef2c84ec43c30a5644f1caa5e57941a110ff0496957e7f",
+    "src/external_filter_observers.py": "c64cef84a4f34a1bea5dbb4f7652120ab688401680e5b5797ead927c8286bfe8",
+    "src/coherence_history_observer.py": "8b63fb41f579987f7ef7c9aece29aa4241d3a9746191d9885a974484a20270c8",
+    "baseline/实验/src/error_aware_observer.py": "895b9677e66db1b1e6a4b4b2f26516631587a3a84980e9912bc5ad475146da77",
+    "baseline/实验/src/network_model.py": "fb3d592cdc8901479d6794c80acc6c7c4711fe349bdf0be45a213d796101f8e4",
+    "baseline/实验/src/numerics.py": "d71a9f5cd580b2e2bb4c4b4714f5f8143ce770fb2858416a14436deb1a6fd6c0"
+  },
+  "dependency_sha256": {
+    "configs/dynamic_development_protocol.json": "98d48782e2cc4f2e7feee7a9436c1a80fadf123bcbf3541ebbe257c8350719b7",
+    "configs/external_baseline_development.json": "c846aba4dd0cf48f8e83d8cfd4686d5b3ea282f9365ae04495394783cf4d102d",
+    "configs/coherence_history_development.json": "253ff27ccf9c2e3d1ac436dfbcc8c1cc473b06398e41750178f221bac44003c5",
+    "configs/validation_selection_protocol.json": "223a9b738b903374a9ed6b496ced7ad8cabaae95720a8af1cbf2d309a48c24da",
+    "configs/dataset_manifest.csv": "e4bae632e8f9b9d0cf556655b8c3ce252c674deb882fec1cb6159bc3f2a6766a",
+    "results/validation_selection/selection.json": "ed96bdaac4812d75add23b88c5151bca824d2092cf12a297637013ef55326aaa",
+    "results/validation_selection/verification.json": "a6230474591ccfbf099d2a5950aa19ebb8dbeda6cceb2ea279ed012b63c701f3"
+  }
+}

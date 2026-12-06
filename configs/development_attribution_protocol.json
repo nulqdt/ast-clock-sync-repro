@@ -1,0 +1,21 @@
+{
+  "status": "OUTCOME_SELECTED_DEVELOPMENT_ATTRIBUTION",
+  "selection": "All four Galileo development no-added-fault records, T0 geometry; selected after observing large OMCO late-window errors.",
+  "network": "T0_geometry",
+  "scenario": "normal",
+  "system": "galileo",
+  "methods": ["no_history", "no_robust", "no_coupling", "no_recovery", "no_quality_floor", "no_error", "fixed"],
+  "reference_methods_already_computed": ["ea_adts", "robust", "recovery_huber"],
+  "definitions": {
+    "no_history": "History multiplier fixed at one; other full-method rules unchanged.",
+    "no_robust": "Current Huber factor fixed at one; Huber-derived historical reliability remains.",
+    "no_coupling": "Remove endpoint quality-history normalization; retain final graph-weight denominator.",
+    "no_recovery": "Remove detection, isolation and phase reset; retain quality, history and Huber.",
+    "no_quality_floor": "Remove the lower bound on instantaneous quality only.",
+    "no_error": "Quality factor fixed at one; history and recovery remain.",
+    "fixed": "Uniform two-state fusion without Huber, history, quality weighting or recovery."
+  },
+  "comparison": "Identical saved observations and original fixed parameters; no parameter search.",
+  "scope": "Mechanism attribution on these development records; no population inference or reserved-test claim.",
+  "reserved_test_execution_allowed": false
+}

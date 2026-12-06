@@ -1,0 +1,90 @@
+[
+  {
+    "date": "2025-01-01",
+    "file": "data/raw/code_mgex_candidates/COD0MGXFIN_20250010000_01D_05M_ORB.SP3.gz",
+    "url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20250010000_01D_05M_ORB.SP3.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20250010000_01D_05M_ORB.SP3.gz",
+    "provider_etag_md5": "bf6d1fe0c2aa716d6849653aee8faacb",
+    "sha256": "6518d220119b45ac03a6e5330950f82975c0c14cfec7caecad6d1ba21771b8d3",
+    "bytes": 958039,
+    "status": "DOWNLOADED_CHECKSUM_OK",
+    "purpose": "matched prior GFZ date for cross-center sensitivity; not an independent test date"
+  },
+  {
+    "date": "2025-01-01",
+    "file": "data/raw/code_mgex_candidates/COD0MGXFIN_20250010000_01D_30S_CLK.CLK.gz",
+    "url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20250010000_01D_30S_CLK.CLK.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20250010000_01D_30S_CLK.CLK.gz",
+    "provider_etag_md5": "fb697cbc938c326c19ba96e40bfdcaf3",
+    "sha256": "7167946c51e7b45a15888e806ee5438901e11473521347b072b6c1befd043788",
+    "bytes": 5171937,
+    "status": "DOWNLOADED_CHECKSUM_OK",
+    "purpose": "matched prior GFZ date for cross-center sensitivity; not an independent test date"
+  },
+  {
+    "date": "2025-01-02",
+    "file": "data/raw/code_mgex_candidates/COD0MGXFIN_20250020000_01D_05M_ORB.SP3.gz",
+    "url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20250020000_01D_05M_ORB.SP3.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20250020000_01D_05M_ORB.SP3.gz",
+    "provider_etag_md5": "7493f37d86cf5c983e40e7bb4a0e5fcf",
+    "sha256": "b86f633928cfde110856c2d07fba92304af7228eaaec255d5df3565b5d11aaab",
+    "bytes": 957873,
+    "status": "DOWNLOADED_CHECKSUM_OK",
+    "purpose": "matched prior GFZ date for cross-center sensitivity; not an independent test date"
+  },
+  {
+    "date": "2025-01-02",
+    "file": "data/raw/code_mgex_candidates/COD0MGXFIN_20250020000_01D_30S_CLK.CLK.gz",
+    "url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20250020000_01D_30S_CLK.CLK.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20250020000_01D_30S_CLK.CLK.gz",
+    "provider_etag_md5": "afe8f951fa0048797a6d4d4abe68bd67",
+    "sha256": "216f49f58db320bdc18e202d37a28c50ed1dcf5bbc4c5ca683dc6af901ff6523",
+    "bytes": 5251844,
+    "status": "DOWNLOADED_CHECKSUM_OK",
+    "purpose": "matched prior GFZ date for cross-center sensitivity; not an independent test date"
+  },
+  {
+    "date": "2025-01-03",
+    "file": "data/raw/code_mgex_candidates/COD0MGXFIN_20250030000_01D_05M_ORB.SP3.gz",
+    "url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20250030000_01D_05M_ORB.SP3.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20250030000_01D_05M_ORB.SP3.gz",
+    "provider_etag_md5": "c9b94d8395c205de06d67482b9a842dc",
+    "sha256": "ba1944e30640095187d2f342826be460ed3ccc5f5b36d8c8a9d82315ec570b65",
+    "bytes": 957873,
+    "status": "DOWNLOADED_CHECKSUM_OK",
+    "purpose": "matched prior GFZ date for cross-center sensitivity; not an independent test date"
+  },
+  {
+    "date": "2025-01-03",
+    "file": "data/raw/code_mgex_candidates/COD0MGXFIN_20250030000_01D_30S_CLK.CLK.gz",
+    "url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20250030000_01D_30S_CLK.CLK.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20250030000_01D_30S_CLK.CLK.gz",
+    "provider_etag_md5": "c140a12ddf515a4f28e32ed81b3ce16d",
+    "sha256": "455081d0b35d1bec8f45a956d7717e258e3f91d9831bf7ab1995a3d9c3043cdd",
+    "bytes": 5269729,
+    "status": "DOWNLOADED_CHECKSUM_OK",
+    "purpose": "matched prior GFZ date for cross-center sensitivity; not an independent test date"
+  },
+  {
+    "date": "2025-01-04",
+    "file": "data/raw/code_mgex_candidates/COD0MGXFIN_20250040000_01D_05M_ORB.SP3.gz",
+    "url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20250040000_01D_05M_ORB.SP3.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20250040000_01D_05M_ORB.SP3.gz",
+    "provider_etag_md5": "b5102d9ca15fd15c01d287b2ade5f32e",
+    "sha256": "717a603344ec14ff7e38949f020ad8a0701568e768f03a2d0b23072957dfcde0",
+    "bytes": 957422,
+    "status": "DOWNLOADED_CHECKSUM_OK",
+    "purpose": "matched prior GFZ date for cross-center sensitivity; not an independent test date"
+  },
+  {
+    "date": "2025-01-04",
+    "file": "data/raw/code_mgex_candidates/COD0MGXFIN_20250040000_01D_30S_CLK.CLK.gz",
+    "url": "https://www.aiub.unibe.ch/download/CODE_MGEX/CODE/2025/COD0MGXFIN_20250040000_01D_30S_CLK.CLK.gz",
+    "resolved_url": "https://zhw-b.s3.cloud.switch.ch/aiub/CODE_MGEX/CODE/2025/COD0MGXFIN_20250040000_01D_30S_CLK.CLK.gz",
+    "provider_etag_md5": "54e58590101e120979ba7c7a0d74d41f",
+    "sha256": "612a7f8fd0499e90e9c428d33f6b06e9a5ee5f3947a12a464ee6ec4db8f4e7e1",
+    "bytes": 5221189,
+    "status": "DOWNLOADED_CHECKSUM_OK",
+    "purpose": "matched prior GFZ date for cross-center sensitivity; not an independent test date"
+  }
+]

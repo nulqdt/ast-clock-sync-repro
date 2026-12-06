@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-11-10T10:20:39.627263+00:00",
+  "policy": "Chronological 4/4/4 split after QC; no algorithm outcomes inspected. Reserved dates are not used for development or validation and are evaluated only after algorithm and protocol freeze.",
+  "qualification": "Data product headers and availability have been inspected; independence refers to algorithm outcome use, not blinded data provenance.",
+  "development": [
+    "2025-07-10",
+    "2025-07-24",
+    "2025-08-10",
+    "2025-08-24"
+  ],
+  "validation": [
+    "2025-09-10",
+    "2025-09-24",
+    "2025-10-10",
+    "2025-10-24"
+  ],
+  "reserved_test": [
+    "2025-11-10",
+    "2025-11-24",
+    "2025-12-10",
+    "2025-12-24"
+  ],
+  "algorithm_frozen": true,
+  "protocol_frozen": true,
+  "test_experiments_executed": true,
+  "data_center_limitation": "Reserved dates use CODE. A separate completed CODE/GFZ sensitivity analysis uses four previously used January dates, common CODE geometry and matched observations; it is not new holdout evidence.",
+  "sampling_limitation": "CODE 30-s clocks use phase-based interpolation; they are estimated products, not direct inter-satellite measurements.",
+  "validation_experiments_executed": true,
+  "validation_protocol": "configs/validation_selection_protocol.json",
+  "final_protocol": "configs/final_study_design.json",
+  "final_freeze": "configs/final_study_freeze.json",
+  "test_results_complete": true
+}

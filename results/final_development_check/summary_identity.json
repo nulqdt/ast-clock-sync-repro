@@ -1,0 +1,61 @@
+{
+  "status": "COMPLETE",
+  "role": "development_check",
+  "input_records": 24,
+  "outputs": 1320,
+  "design_sha256": "3dab88af347ad6d2e7d64f97d885d12163fde7d6c8fefc4560d16654a8c5f060",
+  "full_numeric_replay_pass": true,
+  "metrics_sha256": "e14c9ef55ad600db2fcb6d225dd5cc900da06a9eadd45d49f1cd80f73e1f145b",
+  "records_sha256": "45835c96607b253e1586146faebd9616208b705e8a5c39a5d939428cc47aca84",
+  "statistics": {
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261117,
+    "primary_contrasts": [
+      {
+        "scenario": "clock_jump",
+        "network": "T0_geometry",
+        "method": "recovery_huber",
+        "comparator": "robust",
+        "metric": "restricted_confirmation_s"
+      },
+      {
+        "scenario": "clock_jump",
+        "network": "T0_geometry",
+        "method": "ea_adts",
+        "comparator": "robust",
+        "metric": "restricted_confirmation_s"
+      },
+      {
+        "scenario": "storm_100",
+        "network": "T0_geometry",
+        "method": "ea_adts",
+        "comparator": "robust",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "scenario": "storm_100",
+        "network": "T0_geometry",
+        "method": "recovery_huber",
+        "comparator": "robust",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "scenario": "storm_100",
+        "network": "T0_geometry",
+        "method": "chr",
+        "comparator": "ea_adts",
+        "metric": "tail_mean_rmse_ns"
+      },
+      {
+        "scenario": "storm_100",
+        "network": "T0_geometry",
+        "method": "chr",
+        "comparator": "ea_adts",
+        "metric": "not_attained"
+      }
+    ],
+    "pairing": "Same date, constellation, scenario, repetition and network for each method comparison.",
+    "interval": "Unadjusted marginal 95% paired percentile bootstrap; resample realizations within each of twelve fixed date-system strata and weight strata equally. Conditional Monte Carlo uncertainty, not uncertainty over the orbital population.",
+    "interpretation": "Report full distributions, nonattainment and per-system results. The six intervals do not constitute a simultaneous familywise claim or a universal method ranking."
+  }
+}
